@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ブラウザ イラスト p5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="tool-panel">
+        <h2>ツール</h2>
+        
+        <div>
+            <label>レイヤー</label>
+            <div id="layer-selector">
+                <button data-layer="0" class="layer-btn active-layer">1</button>
+                <button data-layer="1" class="layer-btn">2</button>
+                <button data-layer="2" class="layer-btn">3</button>
+                <button data-layer="3" class="layer-btn">4</button>
+            </div>
+        </div>
+
+        <div>
+            <label for="blend-mode-selector">レイヤーの描画モード</label>
+            <select id="blend-mode-selector">
+                <option value="BLEND">通常</option>
+                <option value="MULTIPLY">乗算</option>
+                <option value="HARD_LIGHT">ハードライト</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="texture-upload">レイヤーテクスチャ</label>
+            <input type="file" id="texture-upload" class="file-input">
+            <button id="clear-texture-btn">
+                テクスチャをクリア
+            </button>
+        </div>
+
+        <div>
+            <label>ツール</label>
+            <div id="tool-selector">
+                <button data-tool="pen" class="tool-btn active-tool">ペン</button>
+                <button data-tool="eraser" class="tool-btn">消しゴム</button>
+                <button data-tool="image" class="tool-btn">画像ペン</button>
+            </div>
+        </div>
+        
+        <div>
+            <label for="image-pen-upload">画像ペン設定</label>
+            <input type="file" id="image-pen-upload" class="file-input">
+        </div>
+
+        <div>
+            <label for="color-picker">色</label>
+            <input type="color" id="color-picker" value="#FFFFFF">
+        </div>
+        
+        <div>
+            <label for="size-slider">サイズ: <span id="size-value">10</span>px</label>
+            <input type="range" id="size-slider" min="1" max="30" value="10">
+        </div>
+
+        <div>
+            <label for="opacity-slider">透明度: <span id="opacity-value">100</span>%</label>
+            <input type="range" id="opacity-slider" min="0" max="100" value="100">
+        </div>
+        
+        <div id="action-buttons">
+            <button id="export-btn">
+                PNGで書き出し
+            </button>
+        </div>
+    </div>
+
+    <div id="canvas-container">
+        </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+    <script src="sketch.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+/* General body styles */
+:root {
+    --bg-dark: #111827;
+    --bg-medium: #1f2937;
+    --bg-light: #374151;
+    --text-light: #d1d5db;
+    --border-color: #4b5563;
+    --accent-color: #4f46e5;
+    --green-color: #16a34a;
+    --red-color: #dc2626;
+}
+
+body {
+    font-family: 'Inter', sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    overscroll-behavior: none; 
+    margin: 0;
+    background-color: var(--bg-medium);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: row-reverse;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Layout */
+#tool-panel {
+    width: 256px; /* w-64 */
+    background-color: var(--bg-dark); /* bg-gray-900 */
+    padding: 1rem; /* p-4 */
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* space-y-4 */
+    order: 2;
+}
+
+#canvas-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    order: 1;
+}
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+    #tool-panel {
+        width: 100%;
+        order: 2;
+    }
+    #canvas-container {
+        order: 1;
+    }
+}
+
+
+/* Tool Panel Elements */
+#tool-panel h2 {
+    font-size: 1.25rem; /* text-xl */
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color); /* border-b border-gray-700 */
+    padding-bottom: 0.5rem; /* pb-2 */
+    margin: 0;
+}
+
+#tool-panel label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem; /* 14px */
+    color: var(--text-light); /* gray-300 */
+}
+
+#layer-selector, #tool-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+#tool-selector {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Buttons */
+button {
+    padding: 0.5rem;
+    border: none;
+    border-radius: 0.375rem;
+    background-color: var(--bg-light);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #4b5563; /* hover:bg-gray-600 */
+}
+
+.active-layer, .active-tool {
+    background-color: var(--accent-color); /* indigo-600 */
+    color: white;
+}
+
+#clear-texture-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+    background-color: var(--red-color);
+    font-weight: bold;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+#clear-texture-btn:hover {
+    background-color: #b91c1c;
+}
+
+#action-buttons {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+#export-btn {
+    width: 100%;
+    background-color: var(--green-color);
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+}
+
+#export-btn:hover {
+    background-color: #15803d;
+}
+
+/* Inputs */
+select, .file-input {
+    width: 90%;
+    padding: 0.5rem;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    color: var(--text-light);
+}
+
+input[type="color"] {
+    width: 100%;
+    height: 2.5rem; /* h-10 */
+    padding: 0.25rem;
+    background-color: var(--bg-light);
+    border-radius: 0.375rem;
+    cursor: pointer;
+    border: none;
+}
+
+input[type="range"] {
+    width: 100%;
+}
